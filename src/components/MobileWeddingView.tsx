@@ -70,70 +70,70 @@ export function MobileWeddingView({
           </div>
         </section>
 
-        {/* Franja sticky de búsqueda y filtros */}
-        <div className="sticky top-0 z-20 border-b border-[#DCD6CC] bg-[#F6F4EF]/98 px-4 pt-3 pb-2.5 backdrop-blur-sm">
-          <div className="relative">
-            <Search className="pointer-events-none absolute top-1/2 left-0 h-4 w-4 -translate-y-1/2 text-[#7A746B]" />
-            <input
-              ref={searchInputRef}
-              type="text"
-              autoComplete="off"
-              autoCorrect="off"
-              spellCheck={false}
-              value={query}
-              onChange={(event) => onChangeQuery(event.target.value)}
-              placeholder="Buscar mesa, familia o invitado..."
-              className="h-11 w-full border-b border-[#181715]/30 bg-transparent pr-10 pl-7 text-base text-[#181715] outline-none placeholder:text-[#9A9389] focus:border-[#181715]"
-            />
-            {query && (
-              <button
-                type="button"
-                onClick={() => {
-                  onChangeQuery("");
-                  searchInputRef.current?.focus();
-                }}
-                aria-label="Limpiar búsqueda"
-                className="absolute top-1/2 right-0 flex h-9 w-9 -translate-y-1/2 items-center justify-center text-[#5C574F]"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            )}
-          </div>
-
-          <div className="mt-2.5 flex items-center justify-between gap-3">
-            <div className="flex items-center gap-4 overflow-x-auto">
-              {(
-                [
-                  { id: "all", label: `Todas (${tableSummaries.length})` },
-                  { id: "pending", label: "Pendientes" },
-                  { id: "complete", label: "Completas" },
-                  { id: "empty", label: "Vacías" },
-                ] as const
-              ).map((chip) => (
+        {/* Controles estáticos de búsqueda, agregar mesa y filtros */}
+        <div className="border-b border-[#DCD6CC] bg-[#F6F4EF] px-4 pt-3 pb-3">
+          <div className="flex items-center gap-3">
+            <div className="relative flex-1">
+              <Search className="pointer-events-none absolute top-1/2 left-0 h-4 w-4 -translate-y-1/2 text-[#7A746B]" />
+              <input
+                ref={searchInputRef}
+                type="text"
+                autoComplete="off"
+                autoCorrect="off"
+                spellCheck={false}
+                value={query}
+                onChange={(event) => onChangeQuery(event.target.value)}
+                placeholder="Buscar mesa o invitado..."
+                className="h-10 w-full border-b border-[#181715]/30 bg-transparent pr-8 pl-6 text-sm text-[#181715] outline-none placeholder:text-[#9A9389] focus:border-[#181715]"
+              />
+              {query && (
                 <button
-                  key={chip.id}
                   type="button"
-                  onClick={() => onChangeTableFilter(chip.id)}
-                  className={`shrink-0 border-b pb-1 text-[10px] font-medium tracking-[0.18em] uppercase transition ${
-                    tableFilter === chip.id
-                      ? "border-[#181715] text-[#181715]"
-                      : "border-transparent text-[#857F75]"
-                  }`}
+                  onClick={() => {
+                    onChangeQuery("");
+                    searchInputRef.current?.focus();
+                  }}
+                  aria-label="Limpiar búsqueda"
+                  className="absolute top-1/2 right-0 flex h-8 w-8 -translate-y-1/2 items-center justify-center text-[#5C574F]"
                 >
-                  {chip.label}
+                  <X className="h-4 w-4" />
                 </button>
-              ))}
+              )}
             </div>
 
             <button
               type="button"
               onClick={onRequestAddTable}
               aria-label="Agregar mesa"
-              className="inline-flex shrink-0 items-center gap-1 border border-[#181715] bg-[#181715] px-2.5 py-1.5 text-[10px] font-medium tracking-[0.16em] text-[#FCFBF8] uppercase"
+              className="inline-flex h-10 shrink-0 items-center gap-1.5 border border-[#181715] bg-[#181715] px-3 text-[10px] font-medium tracking-[0.16em] text-[#FCFBF8] uppercase"
             >
               <Plus className="h-3.5 w-3.5" strokeWidth={2.2} />
               <span>Mesa</span>
             </button>
+          </div>
+
+          <div className="mt-3 grid grid-cols-4 gap-1.5">
+            {(
+              [
+                { id: "all", label: `Todas (${tableSummaries.length})` },
+                { id: "pending", label: "Pendientes" },
+                { id: "complete", label: "Completas" },
+                { id: "empty", label: "Vacías" },
+              ] as const
+            ).map((chip) => (
+              <button
+                key={chip.id}
+                type="button"
+                onClick={() => onChangeTableFilter(chip.id)}
+                className={`border py-1.5 text-center text-[10px] font-medium tracking-[0.06em] uppercase transition ${
+                  tableFilter === chip.id
+                    ? "border-[#181715] bg-[#181715] text-[#FCFBF8]"
+                    : "border-[#D8D2C8] bg-[#FCFBF8] text-[#6B655C]"
+                }`}
+              >
+                {chip.label}
+              </button>
+            ))}
           </div>
         </div>
 

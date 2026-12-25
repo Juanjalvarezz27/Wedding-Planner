@@ -57,16 +57,16 @@ export function TableDrawer({
       aria-label={`Invitados de Mesa ${table.table_number}`}
     >
       <div
-        className="flex h-full w-full max-w-md flex-col border-l border-[#D8D2C8] bg-[#FCFBF8] text-[#181715] dark:border-[#2C2A26] dark:bg-[#161513] dark:text-[#F2EFE9]"
+        className="flex h-full w-full max-w-md flex-col overflow-y-auto border-l border-[#D8D2C8] bg-[#FCFBF8] text-[#181715]"
         onClick={(event) => event.stopPropagation()}
       >
-        <div className="border-b border-[#E4DFD6] px-6 pt-5 pb-5 dark:border-[#282622]">
+        <div className="border-b border-[#E4DFD6] px-6 pt-5 pb-5">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="text-[10px] font-medium tracking-[0.24em] text-[#7A746B] uppercase dark:text-[#9A948A]">
+              <p className="text-[10px] font-medium tracking-[0.24em] text-[#7A746B] uppercase">
                 {table.table_type} · {table.group_name ?? "Mesa general"}
               </p>
-              <h2 className="mt-1 text-2xl leading-none font-semibold tracking-tight text-[#181715] dark:text-[#F2EFE9]">
+              <h2 className="mt-1 text-2xl leading-none font-semibold tracking-tight text-[#181715]">
                 Mesa {String(table.table_number).padStart(2, "0")}
               </h2>
             </div>
@@ -74,27 +74,25 @@ export function TableDrawer({
               type="button"
               onClick={onClose}
               aria-label="Cerrar mesa"
-              className="flex h-9 w-9 items-center justify-center border border-[#DDD7CD] text-[#4C4842] transition hover:bg-[#181715] hover:text-[#FCFBF8] dark:border-[#32302B] dark:text-[#B9B3A9] dark:hover:bg-[#F2EFE9] dark:hover:text-[#161513]"
+              className="flex h-9 w-9 items-center justify-center border border-[#DDD7CD] text-[#4C4842] transition hover:bg-[#181715] hover:text-[#FCFBF8]"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
 
           <div className="mt-5 flex items-baseline justify-between">
-            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#6D675E] dark:text-[#A39D92]">
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#6D675E]">
               <Users className="h-3.5 w-3.5 text-[#8B7D66]" strokeWidth={1.75} />
               {table.checked_in_count} de {table.total_count} presentes
             </span>
-            <span className="text-[11px] font-medium tracking-[0.14em] text-[#7A746B] dark:text-[#9A948A]">
+            <span className="text-[11px] font-medium tracking-[0.14em] text-[#7A746B]">
               {progress}%
             </span>
           </div>
-          <div className="mt-2 h-2.5 w-full overflow-hidden bg-[#E1DBD0] dark:bg-[#2A2823]">
+          <div className="mt-2 h-2.5 w-full overflow-hidden bg-[#E1DBD0]">
             <div
               className={`h-full transition-all duration-300 ${
-                isComplete
-                  ? "bg-[#2F5B40] dark:bg-[#8BA891]"
-                  : "bg-[#181715] dark:bg-[#D8D0C0]"
+                isComplete ? "bg-[#2F5B40]" : "bg-[#181715]"
               }`}
               style={{ width: `${progress}%` }}
             />
@@ -106,14 +104,14 @@ export function TableDrawer({
                 <button
                   type="button"
                   onClick={() => setConfirmingTableNumber(table.table_number)}
-                  className="flex w-full items-center justify-center gap-2 border border-[#181715] bg-[#181715] py-3 text-[11px] font-medium tracking-[0.2em] text-[#FCFBF8] uppercase transition hover:bg-[#2D2B27] dark:border-[#F2EFE9] dark:bg-[#F2EFE9] dark:text-[#161513] dark:hover:bg-[#E1DBD0]"
+                  className="flex w-full items-center justify-center gap-2 border border-[#181715] bg-[#181715] py-3 text-[11px] font-medium tracking-[0.2em] text-[#FCFBF8] uppercase transition hover:bg-[#2D2B27]"
                 >
                   <CheckCheck className="h-4 w-4" />
                   <span>Marcar toda la mesa</span>
                 </button>
               ) : (
-                <div className="flex items-center gap-2 border border-[#181715] bg-[#F4F1EB] p-2 dark:border-[#D8D0C0] dark:bg-[#1E1C19]">
-                  <span className="flex-1 pl-1.5 text-xs font-medium text-[#181715] dark:text-[#F2EFE9]">
+                <div className="flex items-center gap-2 border border-[#181715] bg-[#F4F1EB] p-2">
+                  <span className="flex-1 pl-1.5 text-xs font-medium text-[#181715]">
                     ¿Confirmar {table.total_count - table.checked_in_count} pendientes?
                   </span>
                   <button
@@ -122,14 +120,14 @@ export function TableDrawer({
                       onCheckInTable(table.table_number, true);
                       setConfirmingTableNumber(null);
                     }}
-                    className="bg-[#4A5D4E] px-3 py-1.5 text-[10px] font-medium tracking-[0.16em] text-[#FCFBF8] uppercase hover:bg-[#3D4E40]"
+                    className="bg-[#2F5B40] px-3 py-1.5 text-[10px] font-medium tracking-[0.16em] text-[#FCFBF8] uppercase hover:bg-[#244832]"
                   >
                     Confirmar
                   </button>
                   <button
                     type="button"
                     onClick={() => setConfirmingTableNumber(null)}
-                    className="px-2 py-1.5 text-[10px] tracking-[0.14em] text-[#6D675E] uppercase hover:text-[#181715] dark:text-[#A39D92] dark:hover:text-[#F2EFE9]"
+                    className="px-2 py-1.5 text-[10px] tracking-[0.14em] text-[#6D675E] uppercase hover:text-[#181715]"
                   >
                     No
                   </button>
@@ -161,7 +159,7 @@ export function TableDrawer({
           )}
         </div>
 
-        <div className="flex-1 overflow-y-auto px-6 py-2">
+        <div className="px-6 py-2 pb-8">
           <ul className="divide-y divide-[#ECE7DF]">
             {table.guests.map((guest) => (
               <li key={guest.id} className="py-3">
