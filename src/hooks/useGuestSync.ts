@@ -9,7 +9,7 @@ import type {
   UpdateGuestInput,
 } from "../types/guest";
 
-const CACHE_KEY = "wedding_guests_cache_v1";
+const CACHE_KEY = "wedding_guests_cache_v2";
 const QUEUE_KEY = "wedding_pending_ops_v1";
 
 type PendingOp =

@@ -99,7 +99,7 @@ export interface ExtraTableMeta {
   group_name: string | null;
 }
 
-// Agrupa mesas 2–17 por defecto más mesas adicionales, excluyendo las eliminadas vacías.
+// Agrupa mesas 2–18 por defecto más mesas adicionales, excluyendo las eliminadas vacías.
 export function buildTableSummaries(
   guests: Guest[],
   extraTables: ExtraTableMeta[] = [],
@@ -110,7 +110,7 @@ export function buildTableSummaries(
   const deletedSet = new Set<number>(deletedTables);
   const tableNumbers = new Set<number>();
 
-  for (let num = 2; num <= 17; num++) {
+  for (let num = 2; num <= 18; num++) {
     if (!deletedSet.has(num)) tableNumbers.add(num);
   }
 

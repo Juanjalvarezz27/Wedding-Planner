@@ -14,8 +14,8 @@ export const TABLE_TYPE_BY_NUMBER: Record<number, TableType> = {
   5: "Mesa",
   6: "Mesa",
   7: "Mesón",
-  8: "Mesón",
-  9: "Mesa",
+  8: "Mesa",
+  9: "Mesón",
   10: "Mesa",
   11: "Mesa",
   12: "Mesa",
@@ -24,6 +24,7 @@ export const TABLE_TYPE_BY_NUMBER: Record<number, TableType> = {
   15: "Mesa",
   16: "Mesa",
   17: "Mesa",
+  18: "Mesa",
 };
 
 export const TABLE_GROUP_BY_NUMBER: Record<number, string | null> = {
@@ -33,16 +34,17 @@ export const TABLE_GROUP_BY_NUMBER: Record<number, string | null> = {
   5: "Paterna Ulises",
   6: "Primos Ulises",
   7: "Materano Zambrano",
-  8: "Escobares (Flia. Novia)",
-  9: null,
+  8: null,
+  9: "Escobares (Flia. Novia)",
   10: null,
   11: null,
-  12: "Bqmto",
+  12: null,
   13: "Bqmto",
-  14: null,
+  14: "Bqmto",
   15: null,
   16: null,
-  17: "Músicos",
+  17: null,
+  18: "Músicos",
 };
 
 const TABLE_SEEDS: TableSeed[] = [
@@ -68,6 +70,7 @@ const TABLE_SEEDS: TableSeed[] = [
       "Ana Materano",
       "Fabiola Bracho",
       "María José Bracho",
+      "Elena Escobar",
     ],
   },
   {
@@ -144,8 +147,6 @@ const TABLE_SEEDS: TableSeed[] = [
     table_type: "Mesón",
     group_name: "Materano Zambrano",
     names: [
-      "Darío Materano",
-      "Darío Materano (hijo)",
       "Gloria Materano",
       "Leomar Araujo",
       "Ana María Araujo",
@@ -157,17 +158,25 @@ const TABLE_SEEDS: TableSeed[] = [
       "Luisana Aranguren",
       "Briana Valera",
       "Luciana Aranguren",
+    ],
+  },
+  {
+    table_number: 8,
+    table_type: "Mesa",
+    group_name: null,
+    names: [
+      "Darío Materano",
+      "Darío Materano (hijo)",
       "Oglymar Materano",
       "Andrea Materano",
       "Jesús Materano",
     ],
   },
   {
-    table_number: 8,
+    table_number: 9,
     table_type: "Mesón",
     group_name: "Escobares (Flia. Novia)",
     names: [
-      "Elena Escobar",
       "Marcial Escobar",
       "Gloria Escobar",
       "Mariangel Escobar",
@@ -181,7 +190,7 @@ const TABLE_SEEDS: TableSeed[] = [
     ],
   },
   {
-    table_number: 9,
+    table_number: 10,
     table_type: "Mesa",
     group_name: null,
     names: [
@@ -195,7 +204,7 @@ const TABLE_SEEDS: TableSeed[] = [
     ],
   },
   {
-    table_number: 10,
+    table_number: 11,
     table_type: "Mesa",
     group_name: null,
     names: [
@@ -212,7 +221,7 @@ const TABLE_SEEDS: TableSeed[] = [
     ],
   },
   {
-    table_number: 11,
+    table_number: 12,
     table_type: "Mesa",
     group_name: null,
     names: [
@@ -227,7 +236,7 @@ const TABLE_SEEDS: TableSeed[] = [
     ],
   },
   {
-    table_number: 12,
+    table_number: 13,
     table_type: "Mesa",
     group_name: "Bqmto",
     names: [
@@ -243,7 +252,7 @@ const TABLE_SEEDS: TableSeed[] = [
     ],
   },
   {
-    table_number: 13,
+    table_number: 14,
     table_type: "Mesa",
     group_name: "Bqmto",
     names: [
@@ -259,7 +268,7 @@ const TABLE_SEEDS: TableSeed[] = [
     ],
   },
   {
-    table_number: 14,
+    table_number: 15,
     table_type: "Mesa",
     group_name: null,
     names: [
@@ -270,13 +279,13 @@ const TABLE_SEEDS: TableSeed[] = [
       "Liliana Rodríguez",
       "Javier Blanco",
       "Daniela Franjo",
-      "Pablo Calero",
+      "Pablo (pendiente apellido)",
       "María Alejandra Pacheco",
       "Luis Perdomo",
     ],
   },
   {
-    table_number: 15,
+    table_number: 16,
     table_type: "Mesa",
     group_name: null,
     names: [
@@ -289,7 +298,7 @@ const TABLE_SEEDS: TableSeed[] = [
     ],
   },
   {
-    table_number: 16,
+    table_number: 17,
     table_type: "Mesa",
     group_name: null,
     names: [
@@ -305,7 +314,7 @@ const TABLE_SEEDS: TableSeed[] = [
     ],
   },
   {
-    table_number: 17,
+    table_number: 18,
     table_type: "Mesa",
     group_name: "Músicos",
     names: [
@@ -323,7 +332,7 @@ const TABLE_SEEDS: TableSeed[] = [
   },
 ];
 
-// Genera el listado determinístico de 163 invitados iniciales (Mesas 2 a 17).
+// Genera el listado determinístico de 163 invitados iniciales (Mesas 2 a 18).
 export const initialGuests: Guest[] = TABLE_SEEDS.flatMap((seed) =>
   seed.names.map((full_name, index) => ({
     id: `m${seed.table_number}-g${index + 1}`,
